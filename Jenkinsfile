@@ -17,6 +17,13 @@ pipeline {
                 sh 'ls -lh target/*.jar'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                echo 'Creating Digital Banking Docker Image'
+                sh 'docker build -t digital-banking-system:1.0 .'
+            }
+        }
     }
 }
 
