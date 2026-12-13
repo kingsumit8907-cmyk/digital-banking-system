@@ -4,7 +4,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_USERNAME = 'sumitadmdindocker'
+        DOCKERHUB_USERNAME = 'sumitadmindocker'
         IMAGE_NAME = 'digital-banking-system'
     }
 
