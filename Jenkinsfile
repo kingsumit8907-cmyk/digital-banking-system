@@ -3,23 +3,20 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/Satish-Das/digital-banking-system.git'
-            }
-        }
 
         stage('Build') {
             steps {
+                echo 'Building Digital Banking System'
                 sh 'mvn clean package -DskipTests'
             }
         }
 
         stage('Verify Artifact') {
             steps {
+                echo 'Verifying generated JAR file'
                 sh 'ls -lh target/*.jar'
             }
         }
     }
 }
+
