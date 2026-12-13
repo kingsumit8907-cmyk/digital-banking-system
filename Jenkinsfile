@@ -1,6 +1,12 @@
 
+
 pipeline {
     agent any
+
+    environment {
+        DOCKERHUB_USERNAME = 'sumitadmdindocker'
+        IMAGE_NAME = 'digital-banking-system'
+    }
 
     stages {
 
@@ -20,8 +26,20 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                echo 'Creating Digital Banking Docker Image'
-                sh 'docker build -t digital-banking-system:1.0 .'
+                echo 'Creating Docker Image'
+                sh 'docker build -t $DOCKERHUB_USERNAME/$IMAGE_NAME:1.0 .'
+            }
+        }
+
+        stage('Docker Hub Login and Push') {
+            steps {
+                withCredentials([string(credentialsId: 'dockerhub-token', variable: 'DOCKERHUB_TOKEN')]) {
+                    sh '''
+                        echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+                        docker push "$DOCKERHUB_USERNAME/$IMAGE_NAME:1.0"
+                        docker logout
+                    '''
+                }
             }
         }
     }
